@@ -50,13 +50,13 @@ export function TracingBeamDemo() {
       title: t('Authentication'),
       value: "Authentication",
       content: (
-        <div className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-l md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
-          <p>1. {t('Authentication')}</p> 
+        <div className="w-full overflow-hidden relative h-full rounded-2xl p-4 sm:p-8 md:p-10 flex flex-col justify-between gap-3 sm:gap-5 text-lg sm:text-2xl md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
+          <p>1. {t('Authentication')}</p>
           <img
             src={new URL("./images/auth.webp", import.meta.url).href}
-            alt="screen todo list"
+            alt={t('Authentication')}
             loading="lazy"
-            className="object-contain object-top w-full -bottom-2 inset-x-0 rounded-xl mx-auto absolute h-auto"
+            className="w-full h-auto max-h-[78%] object-contain rounded-xl mx-auto shadow-lg"
           />
         </div>
       ),
@@ -65,13 +65,13 @@ export function TracingBeamDemo() {
       title:t('Grid choice'),
       value: "Grid choice",
       content: (
-        <div className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-l md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
+        <div className="w-full overflow-hidden relative h-full rounded-2xl p-4 sm:p-8 md:p-10 flex flex-col justify-between gap-3 sm:gap-5 text-lg sm:text-2xl md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
           <p>2. {t('Grid choice')}</p>
           <img
             src={new URL("./images/grille.webp", import.meta.url).href}
-            alt="screen todo list"
+            alt={t('Grid choice')}
             loading="lazy"
-            className="object-contain object-top w-full -bottom-2 inset-x-0 rounded-xl mx-auto absolute h-auto"
+            className="w-full h-auto max-h-[78%] object-contain rounded-xl mx-auto shadow-lg"
           />
         </div>
       ),
@@ -80,13 +80,13 @@ export function TracingBeamDemo() {
       title: t('Player list'),
       value: "Player list",
       content: (
-        <div className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-l md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
+        <div className="w-full overflow-hidden relative h-full rounded-2xl p-4 sm:p-8 md:p-10 flex flex-col justify-between gap-3 sm:gap-5 text-lg sm:text-2xl md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
           <p>3. {t('Player list')}</p>
           <img
             src={new URL("./images/tiragesort.webp", import.meta.url).href}
-            alt="screen todo list"
+            alt={t('Player list')}
             loading="lazy"
-            className="object-contain object-top w-full -bottom-2 inset-x-0 rounded-xl mx-auto absolute h-auto"
+            className="w-full h-auto max-h-[78%] object-contain rounded-xl mx-auto shadow-lg"
           />
         </div>
       ),
@@ -95,13 +95,13 @@ export function TracingBeamDemo() {
       title: t('Draw'),
       value: "Draw",
       content: (
-        <div className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-l md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
+        <div className="w-full overflow-hidden relative h-full rounded-2xl p-4 sm:p-8 md:p-10 flex flex-col justify-between gap-3 sm:gap-5 text-lg sm:text-2xl md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
           <p>4. {t('Draw')}</p>
           <img
             src={new URL("./images/tirage.webp", import.meta.url).href}
-            alt="screen todo list"
+            alt={t('Draw')}
             loading="lazy"
-            className="object-contain object-top w-full -bottom-2 inset-x-0 rounded-xl mx-auto absolute h-auto"
+            className="w-full h-auto max-h-[78%] object-contain rounded-xl mx-auto shadow-lg"
           />
         </div>
       ),
@@ -110,13 +110,13 @@ export function TracingBeamDemo() {
       title: t('Ranking'),
       value: "Ranking",
       content: (
-        <div className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-l md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
+        <div className="w-full overflow-hidden relative h-full rounded-2xl p-4 sm:p-8 md:p-10 flex flex-col justify-between gap-3 sm:gap-5 text-lg sm:text-2xl md:text-4xl font-bold text-white bg-gradient-to-br from-[#1B3A6B] to-[#2C5282]">
           <p>5. {t('Ranking')}</p>
           <img
             src={new URL("./images/classement.webp", import.meta.url).href}
-            alt="screen todo list"
+            alt={t('Ranking')}
             loading="lazy"
-            className="object-contain object-top w-full -bottom-2 inset-x-0 rounded-xl mx-auto absolute h-auto"
+            className="w-full h-auto max-h-[78%] object-contain rounded-xl mx-auto shadow-lg"
           />
         </div>
       ),
@@ -125,7 +125,7 @@ export function TracingBeamDemo() {
 
   return (
     <>
-      <div className="h-[24rem] md:h-[40rem] relative z-30 flex flex-col max-w-5xl mx-auto w-full items-start justify-start my-40 px-4">
+      <div className="h-[18rem] sm:h-[28rem] md:h-[38rem] relative z-30 flex flex-col max-w-5xl mx-auto w-full items-start justify-start my-16 sm:my-28 px-4">
       <Tabs tabs={tabs} tabClassName="text-white" />
       </div>
       <TracingBeam className="px-6">
@@ -142,10 +142,8 @@ export function TracingBeamDemo() {
                 {item?.image && (
                   <img
                     src={item.image}
-                    alt="blog thumbnail"
-                    height="1000"
-                    width="1000"
-                    className="rounded-lg mb-10 object-cover"
+                    alt={item.title}
+                    className="w-full h-auto rounded-lg mb-8 object-contain shadow-lg"
                   />
                 )}
                 {item.description}

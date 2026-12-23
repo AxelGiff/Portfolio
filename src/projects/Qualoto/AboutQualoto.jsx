@@ -21,7 +21,7 @@ export default function AboutQualoto() {
         {/* Image on the left */}
         <div className="relative w-full sm:w-1/2 h-auto">
           <div className="gradient-03 right-1/4 -top-1/8 w-1/2  h-full z-[-10000] opacity-70"></div>
-          <img alt="Product Preview" loading="lazy" className="shadow-lg z-50 sm:visible [mask-image:linear-gradient(to_bottom,white,white,transparent)] transition duration-1000  rounded-lg relative z-100 bottom-8 opacity-100" style={{color:"transparent"}}  src={new URL("./images/accueilregles.webp", import.meta.url).href} /> 
+          <img alt="Règles et classement des gagnants Qualoto" loading="lazy" className="w-full h-auto shadow-lg z-50 rounded-xl relative opacity-100" style={{color:"transparent"}} src={new URL("./images/accueilregles.webp", import.meta.url).href} /> 
         </div>
         {/* Text on the right */}
         <div className="text flex flex-col items-center justify-center z-50 sm:w-1/2">

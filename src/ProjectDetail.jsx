@@ -11,15 +11,17 @@ const projectComponents = {
   '4': lazy(projectLoaders['4']),
   '5': lazy(projectLoaders['5']),
   '6': lazy(projectLoaders['6']),
+  '7': lazy(projectLoaders['7']),
 };
 
 const projectMeta = [
   { id: '6', index: '01', title: 'Medic.ial' },
   { id: '5', index: '02', title: 'RustAgent' },
-  { id: '3', index: '03', title: 'LogsAnalyzer' },
-  { id: '1', index: '04', title: 'Qualoto' },
-  { id: '2', index: '05', title: 'Classification CNN' },
-  { id: '4', index: '06', title: 'NetCards' },
+  { id: '7', index: '03', title: 'Orchestrator' },
+  { id: '3', index: '04', title: 'LogsAnalyzer' },
+  { id: '1', index: '05', title: 'Qualoto' },
+  { id: '2', index: '06', title: 'Classification CNN' },
+  { id: '4', index: '07', title: 'NetCards' },
 ];
 
 // Composant fallback invisible

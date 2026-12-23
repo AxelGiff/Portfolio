@@ -1,5 +1,5 @@
 {
-    "about_description": "From Paris to VSCode, I am a passionate Full Stack developer creating complete web applications, bringing my personal touch to both UI/UX and back-end architecture. Since 2021, I have been perfecting my skills in all aspects of web development. My passion for creativity and logical rigor naturally led me to Full Stack development, where I can leverage my technical expertise to build robust and attractive end-to-end applications. Moving forward, my goal is to gain in-depth expertise to lead a team of developers on complex projects.",
+    "about_description": "From Paris to my code editor, I am a passionate Full Stack developer focused on designing safe, reliable, and well-architected software. Since 2021, I have been honing my end-to-end software engineering skills, from code quality and application security to automation and deployment (CI/CD, DevOps). Driven by logical rigor and reliability, I build robust, maintainable applications engineered to last. Moving forward, my goal is to deepen this technical expertise to lead a team of developers on critical, complex systems.",
     "Home":"Home",
     "About":"About",
     "Projects":"Projects",
@@ -391,6 +391,72 @@
             "tag": "131 Tests",
             "title": "Self-Verification & CI/CD",
             "description": "The agent compiles and tests its own changes in a temporary working copy without altering the real workspace. Full GitHub Actions CI and Linux (.deb) / macOS (.app) builds."
+          }
+        }
+      },
+      "orchestrator": {
+        "status": "DevOps · GitOps · Kubernetes",
+        "tagline": "Hands-on enterprise-style architecture: CI/CD pipeline, GitOps delivery, and live observability around a Spring Boot API deployed on Kubernetes.",
+        "viewPdf": "View project report (PDF)",
+        "heroImageAlt": "ArgoCD deployment tree for the Orchestrator project showing a healthy and synced application",
+        "overview": {
+          "title": "Overview & DevOps Journey",
+          "description": "I created this project to get hands-on experience with DevOps and automation by building a realistic enterprise architecture. Starting from a Java 21 / Spring Boot API (k8-api) and PostgreSQL 16, I set up the full delivery chain on Kubernetes: containerization, CI/CD, GitOps, and live monitoring."
+        },
+        "cicd": {
+          "title": "CI/CD Pipeline & Security",
+          "description": "A GitHub Actions pipeline runs Maven tests (mvn test), builds a lean multi-stage Docker image, scans it with Trivy (failing the build via exit-code: 1 on critical vulnerabilities), and publishes it to Docker Hub. The API and database are packaged together in a single Helm chart (helm/orchestrator)."
+        },
+        "gitops": {
+          "title": "GitOps & Service Continuity",
+          "description": "ArgoCD watches the helm/orchestrator folder on GitHub and keeps the cluster continuously aligned using prune and selfHeal: any manual drift or deletion is automatically reverted. Running 2 replicas ensures zero downtime even when testing a broken image tag (ErrImagePull)."
+        },
+        "enterprise": {
+          "title": "Enterprise Standards & Roadmap",
+          "description": "This local lab mirrors how large organizations and public institutions run Kubernetes. Next steps toward full production parity include a private registry (Harbor/Artifactory), immutable SHA tags bumped by CI, Vault or Sealed Secrets, TLS Ingress, NetworkPolicies, and Grafana alerting."
+        },
+        "gallery": {
+          "title": "Live Observability & Cluster",
+          "grafana": {
+            "title": "Grafana Dashboard (Spring Boot / JVM)",
+            "alt": "Grafana dashboard displaying uptime, Heap and Non-Heap memory, CPU usage, and JVM memory pools for the Spring Boot API",
+            "caption": "Real-time metrics exposed through Actuator & Micrometer: uptime, Heap (21.7%) and Non-Heap (4.6%) memory, CPU usage, load average, and Eden / Survivor / Tenured Gen spaces."
+          },
+          "prometheus": {
+            "title": "Prometheus Targets via ServiceMonitor",
+            "alt": "Prometheus UI showing k8-api-monitor targets UP across both k8-api pods",
+            "caption": "Automatic scraping of both k8-api pods on /actuator/prometheus (2/2 UP, ~8 ms), after diagnosing and fixing the missing app: k8-api label and named http port on the service."
+          },
+          "kubectl": {
+            "title": "Kubernetes Runtime (2 replicas + PostgreSQL)",
+            "alt": "Output of kubectl get pods -w showing two k8-api pods and one postgres pod in Running state",
+            "caption": "Both k8-api replicas and the PostgreSQL 16 pod (backed by a persistent volume claim) run cleanly at 1/1 Running with zero restarts on the local cluster."
+          }
+        },
+        "features": {
+          "database": {
+            "title": "PostgreSQL 16 & Externalized Config",
+            "description": "Database backed by a persistent volume (local-path-provisioner). Credentials and runtime settings are decoupled into Kubernetes Secrets and a ConfigMap injected into the API."
+          },
+          "dockerHelm": {
+            "title": "Multi-stage Docker & Helm",
+            "description": "Two-stage Dockerfile minimizing final image size and attack surface. Both k8-api and PostgreSQL are deployed via a single versioned Helm chart."
+          },
+          "ciTrivy": {
+            "title": "GitHub Actions & Blocking Trivy Scan",
+            "description": "Automated Maven test suite, container build, and Trivy vulnerability scanning configured to break the pipeline (exit-code: 1) when critical CVEs are found."
+          },
+          "argocd": {
+            "title": "ArgoCD (prune & selfHeal)",
+            "description": "Declarative GitOps delivery where GitHub is the single source of truth. The ArgoCD UI visualizes the full resource graph and automatically reverts cluster drift."
+          },
+          "monitoring": {
+            "title": "Actuator, Prometheus & Grafana",
+            "description": "Full kube-prometheus-stack setup with a custom ServiceMonitor scraping /actuator/prometheus and a Grafana dashboard tracking JVM memory and pod CPU."
+          },
+          "resilience": {
+            "title": "Troubleshooting & Resilience",
+            "description": "Hands-on failure testing: keeping service online with 2 replicas during an ErrImagePull, fixing missing Prometheus targets, and debugging stale image tags."
           }
         }
       }
