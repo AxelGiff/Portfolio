@@ -22,28 +22,6 @@ function renderHighlightedLine(text) {
 
 const milestones = [
   {
-    id: 'highschool',
-    dateFr: '2018 – 2021',
-    dateEn: '2018 – 2021',
-    type: 'academic',
-    titleFr: 'Lycée',
-    titleEn: 'High School',
-    placeFr: 'Informatique & Hardware',
-    placeEn: 'IT & Hardware',
-    keywordsFr: 'PC · Premiers pas en code',
-    keywordsEn: 'PC · First steps in code',
-    detailsFr: [
-      '**Montage et dépannage PC**, création de **montages photo/vidéo**.',
-      'Découverte approfondie de l’**informatique** et premiers pas vers la **programmation**.',
-    ],
-    detailsEn: [
-      '**PC hardware building**, troubleshooting, and **photo/video editing**.',
-      'Deep interest in **computing** and first steps into **programming**.',
-    ],
-    y: 155,
-    side: 'bottom',
-  },
-  {
     id: 'l1',
     dateFr: '2022 – 2023',
     dateEn: '2022 – 2023',
@@ -168,8 +146,8 @@ const milestones = [
   },
   {
     id: 'pref-2025',
-    dateFr: 'Depuis sept. 2025',
-    dateEn: 'Since Sept. 2025',
+    dateFr: 'Sept. 2025 – Sept. 2027',
+    dateEn: 'Sept. 2025 – Sept. 2027',
     type: 'pro',
     titleFr: 'Apprenti Concepteur-Développeur',
     titleEn: 'Software Engineer Apprentice',

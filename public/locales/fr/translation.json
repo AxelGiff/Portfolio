@@ -1,5 +1,5 @@
 {
-    "about_description": "De Paris à VSCode, je suis un développeur Full Stack passionné créant des applications web complètes en apportant ma touche personnelle tant au niveau UI/UX qu'à l'architecture back-end. Je me perfectionne dans tous les aspects du développement web depuis 2021. Mon attrait pour la création et la rigueur logique m'a naturellement dirigé vers le développement Full Stack, où je peux exploiter l'ensemble de mes compétences techniques pour construire des applications robustes et attrayantes de bout en bout. Par la suite, j'aurai pour objectif d'acquérir une expertise approfondie afin de gérer une équipe de développeurs sur des projets complexes.",
+    "about_description": "De Paris à mon éditeur de code, je suis un développeur Full Stack passionné par la conception de logiciels sûrs, fiables et bien architecturés. Depuis 2021, je me perfectionne dans l'ingénierie logicielle de bout en bout, de la qualité et sécurité du code jusqu'à l'automatisation et au déploiement (CI/CD, DevOps). Mon attrait pour la rigueur logique et la fiabilité m'amène à bâtir des applications robustes, maintenables et pensées pour durer. À terme, mon objectif est d'approfondir cette expertise technique afin d'encadrer une équipe de développeurs sur des systèmes critiques et complexes.",
     "Home":"Accueil",
     "About":"A propos",
     "Projects":"Projets",
@@ -388,6 +388,72 @@
             "tag": "131 tests",
             "title": "Vérification auto & CI/CD",
             "description": "L'agent compile et teste son propre code sur une copie temporaire sans toucher au projet réel. Pipeline GitHub Actions complet et empaquetage Linux (.deb) / macOS (.app)."
+          }
+        }
+      },
+      "orchestrator": {
+        "status": "DevOps · GitOps · Kubernetes",
+        "tagline": "Mise en situation d'une véritable architecture d'entreprise : chaîne CI/CD, GitOps et observabilité autour d'une API Spring Boot déployée sur Kubernetes.",
+        "viewPdf": "Voir le rapport de projet (PDF)",
+        "heroImageAlt": "Arbre de déploiement ArgoCD du projet Orchestrator affichant l'application saine et synchronisée",
+        "overview": {
+          "title": "Présentation & démarche DevOps",
+          "description": "J'ai créé ce projet pour m'initier concrètement au DevOps et à l'automatisation en m'appuyant sur une vraie architecture d'entreprise. À partir d'une API Java 21 / Spring Boot (k8-api) et de PostgreSQL 16, j'ai bâti toute la chaîne sur Kubernetes : conteneurisation, CI/CD, GitOps et supervision en direct."
+        },
+        "cicd": {
+          "title": "Chaîne CI/CD & Sécurité",
+          "description": "Pipeline GitHub Actions qui exécute les tests Maven (mvn test), construit une image Docker multi-stage allégée, la scanne avec Trivy (blocage via exit-code: 1 en cas de faille critique) puis la publie sur Docker Hub. L'API et la base sont ensuite packagées dans un chart Helm unique (helm/orchestrator)."
+        },
+        "gitops": {
+          "title": "GitOps & Continuité de service",
+          "description": "ArgoCD surveille le dossier helm/orchestrator sur GitHub et synchronise le cluster automatiquement avec les options prune et selfHeal : toute modification ou suppression manuelle est corrigée. L'usage de 2 replicas garantit zéro coupure, même lors d'un test volontaire d'image invalide (ErrImagePull)."
+        },
+        "enterprise": {
+          "title": "Standards d'entreprise & Perspectives",
+          "description": "Ce lab reproduit la logique des environnements critiques (ministères, grands comptes). En production, l'étape suivante consiste à utiliser un registre privé (Harbor/Artifactory), des tags immuables (SHA) mis à jour par la CI, Vault ou Sealed Secrets, un Ingress TLS, des NetworkPolicies et des alertes Grafana."
+        },
+        "gallery": {
+          "title": "Observabilité & Cluster en direct",
+          "grafana": {
+            "title": "Tableau de bord Grafana (Spring Boot / JVM)",
+            "alt": "Tableau de bord Grafana affichant l'uptime, la mémoire Heap et Non-Heap, le CPU et les espaces JVM de l'API Spring Boot",
+            "caption": "Suivi en temps réel des métriques exposées par Actuator & Micrometer : uptime, mémoire Heap (21,7 %) et Non-Heap (4,6 %), utilisation CPU, load average et répartition Eden / Survivor / Tenured Gen."
+          },
+          "prometheus": {
+            "title": "Targets Prometheus via ServiceMonitor",
+            "alt": "Interface Prometheus affichant les cibles k8-api-monitor UP sur les deux pods k8-api",
+            "caption": "Collecte automatique des 2 pods k8-api sur /actuator/prometheus (état 2/2 UP, ~8 ms), après diagnostic et correction du label app: k8-api et du port nommé http sur le service."
+          },
+          "kubectl": {
+            "title": "Exécution Kubernetes (2 replicas + PostgreSQL)",
+            "alt": "Sortie de la commande kubectl get pods -w montrant deux pods k8-api et un pod postgres en état Running",
+            "caption": "Les deux instances k8-api et le pod PostgreSQL 16 (avec volume persistant PVC) tournent en 1/1 Running avec 0 redémarrage sur le cluster local."
+          }
+        },
+        "features": {
+          "database": {
+            "title": "PostgreSQL 16 & configuration externalisée",
+            "description": "Base déployée avec volume persistant (local-path-provisioner). Les identifiants et paramètres sont isolés dans des Secrets Kubernetes et une ConfigMap injectés dans l'API."
+          },
+          "dockerHelm": {
+            "title": "Docker multi-stage & Helm",
+            "description": "Dockerfile en deux étapes pour réduire la taille de l'image finale et surface d'attaque. L'API k8-api et PostgreSQL sont regroupées dans un chart Helm unique et versionné."
+          },
+          "ciTrivy": {
+            "title": "GitHub Actions & scan Trivy bloquant",
+            "description": "Exécution automatique des tests Maven, build de l'image et analyse de vulnérabilités Trivy configurée pour stopper la pipeline (exit-code: 1) dès qu'une faille critique est détectée."
+          },
+          "argocd": {
+            "title": "ArgoCD (prune & selfHeal)",
+            "description": "Déploiement déclaratif GitOps : GitHub devient la source de vérité unique. L'interface ArgoCD affiche la santé du graphe de ressources et corrige toute dérive du cluster."
+          },
+          "monitoring": {
+            "title": "Actuator, Prometheus & Grafana",
+            "description": "Déploiement de kube-prometheus-stack avec un ServiceMonitor dédié vers /actuator/prometheus et dashboard Grafana pour suivre JVM, mémoire et charge CPU des pods."
+          },
+          "resilience": {
+            "title": "Diagnostic & résilience",
+            "description": "Expérimentations concrètes : maintien du service avec 2 replicas face à un ErrImagePull, résolution de cibles Prometheus absentes et gestion des tags d'images."
           }
         }
       }

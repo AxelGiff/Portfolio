@@ -9,6 +9,7 @@ export const projectLoaders = {
   '4': () => import('../projects/NetCards/NetCards.jsx'),
   '5': () => import('../projects/RustAgent/RustAgent.jsx'),
   '6': () => import('../projects/Medicial/Medicial.jsx'),
+  '7': () => import('../projects/orchestrator/Orchestrator.jsx'),
 };
 
 const projectImageFolders = {
@@ -18,6 +19,7 @@ const projectImageFolders = {
   '4': '/projects/NetCards/',
   '5': '/projects/RustAgent/',
   '6': '/projects/Medicial/',
+  '7': '/projects/orchestrator/',
 };
 
 // Collects resolved URLs only for active project folders without executing component code.
@@ -29,6 +31,7 @@ const imageModules = import.meta.glob(
     '../projects/NetCards/images/*.{png,jpg,jpeg,webp,gif}',
     '../projects/RustAgent/images/*.{png,jpg,jpeg,webp,gif}',
     '../projects/Medicial/images/*.{png,jpg,jpeg,webp,gif}',
+    '../projects/orchestrator/images/*.{png,jpg,jpeg,webp,gif}',
   ],
   { eager: true, import: 'default' }
 );

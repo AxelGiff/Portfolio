@@ -8,7 +8,7 @@ import IconMongoDB from "./lib/icons/mongoDB.jsx";
 import IconBxlDocker from "./lib/icons/docker.jsx";
 import IconDjango from "./lib/icons/django.jsx";
 import IconFastAPI from "./lib/icons/fastApi.jsx";
-import IconBxlJavascript from "./lib/icons/js.jsx";
+import IconKubernetes from "./lib/icons/kubernetes.jsx";
 
 const IconPython = () => (
   <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
@@ -48,17 +48,18 @@ const skills = [
   { name: "PostgreSQL", icon: <IconBxlPostgresql />, glow: "hover:shadow-[0_0_28px_-6px_rgba(101,152,194,0.7)] hover:border-sky-300/50" },
   { name: "MongoDB", icon: <IconMongoDB />, glow: "hover:shadow-[0_0_28px_-6px_rgba(74,222,128,0.65)] hover:border-green-400/50" },
   { name: "Docker", icon: <IconBxlDocker />, glow: "hover:shadow-[0_0_28px_-6px_rgba(0,145,226,0.75)] hover:border-sky-400/50" },
+  { name: "Kubernetes", icon: <IconKubernetes />, glow: "hover:shadow-[0_0_28px_-6px_rgba(50,108,229,0.75)] hover:border-blue-400/50" },
   { name: "CI/CD GitLab", icon: <IconGitLab />, glow: "hover:shadow-[0_0_28px_-6px_rgba(252,109,38,0.65)] hover:border-orange-400/50" },
 ];
 
 export const CardHoverEffect = memo(function CardHoverEffect() {
   return (
     <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
-      <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-4">
+      <ul className="flex flex-wrap justify-center gap-2.5 sm:gap-4">
         {skills.map((skill) => (
           <li
             key={skill.name}
-            className={`group flex flex-col items-center justify-center gap-2 sm:gap-3 rounded-2xl border border-white/10 bg-neutral-950/90 px-2 py-4 sm:px-4 sm:py-6 transition-all duration-300 hover:-translate-y-1 hover:bg-black ${skill.glow}`}
+            className={`group flex flex-col items-center justify-center gap-2 sm:gap-3 w-[calc((100%-1.25rem)/3)] sm:w-[calc((100%-3rem)/4)] lg:w-[calc((100%-5rem)/6)] rounded-2xl border border-white/10 bg-neutral-950/90 px-2 py-4 sm:px-4 sm:py-6 transition-all duration-300 hover:-translate-y-1 hover:bg-black ${skill.glow}`}
           >
             <span
               aria-hidden="true"

@@ -23,6 +23,10 @@ import IconMongoDB from './lib/icons/mongoDB.jsx';
 import IconFastAPI from './lib/icons/fastApi.jsx';
 import IconBxlDocker from './lib/icons/docker.jsx';
 import IconRust from './lib/icons/rust.jsx';
+import IconKubernetes from './lib/icons/kubernetes.jsx';
+import IconArgoCD from './lib/icons/argocd.jsx';
+import IconSpringBoot from './lib/icons/springBoot.jsx';
+import IconGrafana from './lib/icons/grafana.jsx';
 
 import qualotoImage from './images/Qualoto.webp';
 import cnnPortfolioImage from './images/cnnPortfolio.webp';
@@ -30,6 +34,7 @@ import logsanalyzerImage from './images/logsanalyzer.webp';
 import netcardsImage from './images/netcards.webp';
 import rustagentImage from './images/rustagent.webp';
 import chatbotImage from './images/mainChatbot.webp';
+import orchestratorImage from './images/orchestrator.webp';
 
 const techIcons = {
   HTML: { label: 'HTML5', icon: <IconHtml5 /> },
@@ -50,6 +55,10 @@ const techIcons = {
   FastAPI: { label: 'FastAPI', icon: <IconFastAPI /> },
   Docker: { label: 'Docker', icon: <IconBxlDocker /> },
   Rust: { label: 'Rust', icon: <IconRust /> },
+  Kubernetes: { label: 'Kubernetes', icon: <IconKubernetes /> },
+  ArgoCD: { label: 'ArgoCD', icon: <IconArgoCD /> },
+  SpringBoot: { label: 'Spring Boot', icon: <IconSpringBoot /> },
+  Grafana: { label: 'Grafana', icon: <IconGrafana /> },
 };
 
 const projectsData = [
@@ -75,9 +84,22 @@ const projectsData = [
     iconsToShow: ['Rust'],
   },
   {
-    id: '3',
+    id: '7',
     index: '03',
-    category: 'systems',
+    featured: true,
+    category: 'devops',
+    badge: 'DevOps / K8s',
+    title: 'Orchestrator',
+    summaryFr: 'Chaîne CI/CD, GitOps et observabilité sur Kubernetes (ArgoCD, GitHub Actions, Trivy, Helm, Spring Boot, Prometheus/Grafana).',
+    summaryEn: 'CI/CD, GitOps, and observability stack on Kubernetes (ArgoCD, GitHub Actions, Trivy, Helm, Spring Boot, Prometheus/Grafana).',
+    src: orchestratorImage,
+    iconsToShow: ['Kubernetes', 'Docker', 'ArgoCD', 'SpringBoot', 'PostgreSQL', 'Grafana'],
+  },
+  {
+    id: '3',
+    index: '04',
+    category: 'devops',
+    badge: 'Rust / CLI',
     title: 'LogsAnalyzer',
     summaryFr: 'Outil CLI en Rust pour parser, colorer, filtrer et suivre des fichiers de logs en temps réel (--tail).',
     summaryEn: 'Rust CLI tool to parse, colorize, filter, and tail log files in real time (--tail).',
@@ -86,17 +108,18 @@ const projectsData = [
   },
   {
     id: '1',
-    index: '04',
+    index: '05',
     category: 'web',
     title: 'Qualoto',
     summaryFr: 'Plateforme de loto en ligne avec gestion de grilles, tirages en direct et classement.',
     summaryEn: 'Online lottery platform with grid management, live draws, and rankings.',
     src: qualotoImage,
+    imageClassName: 'object-contain object-center bg-[#1e293b]',
     iconsToShow: ['HTML', 'Tailwind', 'Django', 'MySQL'],
   },
   {
     id: '2',
-    index: '05',
+    index: '06',
     category: 'ai',
     title: 'Classification CNN',
     summaryFr: 'Réseau de neurones convolutif pour prédire l’âge et le genre à partir de visages.',
@@ -106,7 +129,7 @@ const projectsData = [
   },
   {
     id: '4',
-    index: '06',
+    index: '07',
     category: 'web',
     title: 'NetCards',
     summaryFr: 'Application web de révision par flashcards et partage de paquets de cartes.',
@@ -124,8 +147,8 @@ const Projects = memo(() => {
   const filters = [
     { id: 'all', label: isFr ? 'Tous' : 'All', count: projectsData.length },
     { id: 'ai', label: isFr ? 'IA & Machine Learning' : 'AI & Machine Learning', count: projectsData.filter((p) => p.category === 'ai').length },
+    { id: 'devops', label: isFr ? 'DevOps & Systèmes' : 'DevOps & Systems', count: projectsData.filter((p) => p.category === 'devops').length },
     { id: 'web', label: 'Full-Stack & Web', count: projectsData.filter((p) => p.category === 'web').length },
-    { id: 'systems', label: isFr ? 'Rust & CLI' : 'Rust & CLI', count: projectsData.filter((p) => p.category === 'systems').length },
   ];
 
   const visibleProjects =
@@ -211,7 +234,7 @@ const Projects = memo(() => {
                 alt={project.title}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                className={`h-full w-full ${project.imageClassName || 'object-cover object-top'} transition duration-500 group-hover:scale-105`}
               />
               <div
                 aria-hidden="true"
@@ -221,7 +244,7 @@ const Projects = memo(() => {
                 {project.index}
               </span>
               <span className="absolute top-3 right-3 rounded-full border border-white/15 bg-black/80 px-2.5 py-1 text-[10px] uppercase tracking-wider text-neutral-300">
-                {project.category === 'ai' ? 'AI / ML' : project.category === 'systems' ? 'Rust / CLI' : 'Web'}
+                {project.badge || (project.category === 'ai' ? 'AI / ML' : 'Web')}
               </span>
             </div>
 

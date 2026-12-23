@@ -10,9 +10,9 @@ export default function Qualoto() {
       <LandingQualoto />
       <img
         src={new URL("./images/Qualoto.webp", import.meta.url).href}
-        alt="screen todo list"
+        alt="Aperçu de la plateforme Qualoto"
         loading="lazy"
-        className="-mt-6 sm:-mt-12 lg:-mt-16 -z-[-10] w-[92%] max-w-5xl h-auto object-cover shadow-lg sm:visible [mask-image:linear-gradient(to_bottom,white,white,transparent)] transition duration-1000 rounded-xl"
+        className="mt-2 sm:-mt-8 lg:-mt-16 -z-[-10] w-[94%] sm:w-[92%] max-w-5xl h-auto object-contain shadow-lg sm:visible [mask-image:linear-gradient(to_bottom,white_78%,transparent)] transition duration-1000 rounded-xl"
       />
       <Technologies iconsToShow={["HTML", "Tailwind", "Django", "MySQL"]} />
       <AboutQualoto />

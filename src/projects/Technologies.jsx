@@ -127,6 +127,38 @@ export default function Technologies({iconsToShow,bgcolor}) {
     {
       key: 30,
       name: "Chrono",
+    },
+    {
+      key: 31,
+      name: "Kubernetes",
+    },
+    {
+      key: 32,
+      name: "ArgoCD",
+    },
+    {
+      key: 33,
+      name: "Helm",
+    },
+    {
+      key: 34,
+      name: "Spring Boot",
+    },
+    {
+      key: 35,
+      name: "Java 21",
+    },
+    {
+      key: 36,
+      name: "Trivy",
+    },
+    {
+      key: 37,
+      name: "Prometheus",
+    },
+    {
+      key: 38,
+      name: "Grafana",
     }
   ]
 
